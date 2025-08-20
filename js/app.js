@@ -25,7 +25,6 @@ const datosBusqueda = {
 document.addEventListener('DOMContentLoaded', () => {
     mostrarAutos(autos);
 
-
     llenarSelect();
     
 });
@@ -75,7 +74,13 @@ function mostrarAutos(autos){
         autoHTML.textContent = `${auto.marca} ${auto.modelo} ${auto.year} ${auto.puertas}
                                 ${auto.transmision} ${auto.precio} ${auto.color}`;
         resultado.appendChild(autoHTML)
+        
+        
     })
+
+    //Mostrar mensaje de resultados
+    const resultadoInfo = document.querySelector('#resultado');
+    resultadoInfo.insertAdjacentHTML('afterbegin', `<p style="text-align:center; font-size:2.0rem; margin:1rem 0;">Mostrando ${autos.length} resultado(s)</p>`);
 }
 
 function limpiarHTML(){
